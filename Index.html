@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html>
+<head>
+<base target="_top">
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+:root{
+--bg:#ffffff;
+--panel:#ffffff;
+--panel2:#ffffff;
+--stroke:rgba(0,0,0,.12);
+--text:rgba(0,0,0,.92);
+--muted:rgba(0,0,0,.60);
+--brand:#7c3aed;
+--brand2:#5b21b6;
+--radius:16px;
+--shadow:0 18px 50px rgba(0,0,0,.12);
+--pagePad:18px;
+}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;}
+body{margin:0;background:var(--bg);color:var(--text);}
+.wrap{max-width:none;margin:0 auto;padding:var(--pagePad);}
+.topbar{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px;}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;}
+.tab{
+padding:10px 12px;border-radius:14px;border:1px solid var(--stroke);
+background:#ffffff;color:var(--text);cursor:pointer;font-weight:700;
+}
+.tab.active{
+background:linear-gradient(180deg,var(--brand),var(--brand2));
+border-color:rgba(124,58,237,.35);color:#fff;
+}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.card{
+background:var(--panel);
+border:1px solid var(--stroke);
+border-radius:var(--radius);
+box-shadow:var(--shadow);
+overflow:hidden;
+width:100%;
+}
+.card h2{
+margin:0;padding:14px 16px;font-size:14px;color:var(--muted);
+border-bottom:1px solid var(--stroke);
+}
+.card .body{padding:14px 16px;}
+label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px;}
+input,select{
+width:100%;
+padding:10px 12px;
+border-radius:12px;
+border:1px solid var(--stroke);
+background:#ffffff;color:var(--text);
+outline:none;
+}
+.btn{
+width:100%;
+padding:10px 12px;
+border-radius:14px;
+border:1px solid rgba(124,58,237,.35);
+background:linear-gradient(180deg,var(--brand),var(--brand2));
+color:#fff;cursor:pointer;font-weight:800;
+margin-top:10px;
+}
+.btn.secondary{background:#ffffff;border:1px solid var(--stroke);color:var(--text);}
+.toggleRow{display:flex;gap:10px;align-items:center;margin-top:10px;}
+.toggleRow input{width:auto;transform:scale(1.05);}
+.toggleRow span{font-size:12px;color:var(--muted);}
+.kpi{
+display:flex;align-items:center;justify-content:space-between;
+padding:14px 16px;border-bottom:1px solid var(--stroke);
+}
+.kpi .big{font-size:26px;font-weight:900;}
+.kpi .small{color:var(--muted);font-size:12px;}
+.pill{
+display:inline-block;padding:4px 8px;border-radius:999px;border:1px solid var(--stroke);
+background:rgba(0,0,0,.03);font-size:12px;color:var(--muted);
+}
+table{width:100%;border-collapse:separate;border-spacing:0;}
+thead th{
+position:sticky;top:0;background:#ffffff;z-index:2;
+text-align:left;font-size:12px;color:var(--muted);
+padding:10px 12px;border-bottom:1px solid var(--stroke);white-space:nowrap;
+}
+tbody td{
+padding:10px 12px;border-bottom:1px solid rgba(0,0,0,.06);
+font-size:13px;white-space:nowrap;vertical-align:middle;color:var(--text);
+}
+a.link{color:#5b21b6;text-decoration:none;border-bottom:1px dashed rgba(91,33,182,.35);}
+a.link:hover{border-bottom-color:#5b21b6;}
+.log{white-space:pre-wrap;font-size:12px;color:var(--muted);margin-top:8px;}
+.smallmuted{font-size:12px;color:var(--muted);}
+.hidden{display:none!important;}
+.modalWrap{position:fixed;inset:0;background:rgba(0,0,0,.35);display:none;align-items:center;justify-content:center;padding:18px;z-index:50;}
+.modal{
+width:min(1150px,98vw);max-height:85vh;overflow:hidden;border-radius:18px;background:#ffffff;
+border:1px solid var(--stroke);box-shadow:0 20px 60px rgba(0,0,0,.25);
+}
+.modalHeader{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--stroke);}
+.modalHeader .title{font-weight:900;}
+.modalHeader .sub{font-size:12px;color:var(--muted);margin-top:2px;}
+.closeBtn{background:#ffffff;border:1px solid var(--stroke);color:var(--text);border-radius:12px;padding:8px 10px;cursor:pointer;}
+.modalBody{padding:0;max-height:75vh;overflow:auto;}
+.miniInput{
+width:90px;padding:6px 8px;border-radius:10px;border:1px solid var(--stroke);
+background:#ffffff;color:var(--text);outline:none;
+}
+.totalRow td{
+font-weight:900;
+font-size:15px;
+letter-spacing:.2px;
+color:#000;
+}
+.fullBleed{
+width: calc(100vw - (var(--pagePad) * 2));
+margin-left: calc(50% - 50vw + var(--pagePad));
+margin-right: calc(50% - 50vw + var(--pagePad));
+}
+.controlsCard{margin:0 auto;}
+.controlsCard h2{padding:10px 14px;}
+.controlsCard .body{padding:10px 14px;}
+.controlsCard label{margin:6px 0 6px;}
+.controlsCard input,.controlsCard select{padding:8px 12px;}
+.controlsCard .btn{padding:9px 12px;margin-top:6px;}
+.controlsCard hr{margin:8px 0 !important;}
+.controlsCard .toggleRow{margin-top:6px;}
+.controlsCard h3{margin:0;font-size:13px;color:var(--muted);}
+.controlsGrid{
+display:grid;
+grid-template-columns:repeat(12,1fr);
+gap:10px;
+align-items:end;
+}
+.span12{grid-column:span 12;}
+.span8{grid-column:span 8;}
+.span6{grid-column:span 6;}
+.span4{grid-column:span 4;}
+.span3{grid-column:span 3;}
+.actionRow{
+display:grid;
+grid-template-columns:repeat(12,1fr);
+gap:10px;
+margin-top:6px;
+}
+@media (max-width:980px){
+.controlsGrid,.actionRow{grid-template-columns:repeat(6,1fr);}
+.span8{grid-column:span 6;}
+.span6{grid-column:span 6;}
+.span4,.span3{grid-column:span 3;}
+}
+@media (max-width:560px){
+.controlsGrid,.actionRow{grid-template-columns:repeat(2,1fr);}
+.span12,.span8,.span6{grid-column:span 2;}
+.span4,.span3{grid-column:span 2;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="topbar">
+
+<!-- ✅ PRINT BUTTON (ADD ONLY) -->
+<button id="printBtn"
+  style="
+    position:fixed; top:14px; right:130px; z-index:9999;
+    padding:10px 14px; border-radius:14px;
+    border:1px solid rgba(124,58,237,.35);
+    background:linear-gradient(180deg,#7c3aed,#5b21b6);
+    color:#fff; font-weight:900; cursor:pointer;
+    box-shadow:0 10px 30px rgba(0,0,0,.18);
+  "
+  onclick="printCurrentScreen()"
+>
+  Print
+</button>
+
+<div class="tabs">
+<button class="tab active" id="tabProduct" onclick="switchView('product')">Product View</button>
+<button class="tab" id="tabCustomer" onclick="switchView('customer')">Customer View</button>
+<button class="tab" id="tabProduction" onclick="switchView('production')">Production View</button>
+</div>
+<span class="pill" id="globalPill">Ready</span>
+</div>
+<div class="grid">
+<div class="card controlsCard fullBleed">
+<h2 id="leftTitle">Product View Controls</h2>
+<div class="body">
+<!-- ✅ COMMON FILTERS -->
+<div class="controlsGrid" style="margin-bottom:6px;">
+<div class="span8">
+<label>Search (Article No / Customer Name)</label>
+<input id="q" type="text" placeholder="Type Article No or Customer Name..." />
+</div>
+<!-- ✅ Series wrapper (we will HIDE this in Customer View) -->
+<div class="span4" id="seriesWrap">
+<label>Series Filter</label>
+<select id="series">
+<option value="ALL">All Series</option>
+<option value="DES-RNF">DES-RNF</option>
+<option value="DES-WC">DES-WC</option>
+<option value="DES-WL">DES-WL</option>
+<option value="DES-KC">DES-KC</option>
+<option value="DES-HN">DES-HN</option>
+<option value="DES-CF">DES-CF</option>
+<option value="DES-BCK">DES-BCK</option>
+<option value="DES-RNB">DES-RNB</option>
+<option value="DES-TS">DES-TS</option>
+<option value="DES-BCL">DES-BCL</option>
+<option value="DES-XS">DES-XS</option>
+<option value="DES-FS">DES-FS</option>
+<option value="DES-FH">DES-FH</option>
+<option value="DES-FL">DES-FL</option>
+<option value="DES-PH">DES-PH</option>
+<option value="DES-AOP">DES-AOP</option>
+<option value="DES-FOP">DES-FOP</option>
+<option value="DES-DS">DES-DS</option>
+<option value="DES-KR">DES-KR</option>
+<option value="DES-RNK">DES-RNK</option>
+<option value="DES-KFO">DES-KFO</option>
+<option value="DES-KW">DES-KW</option>
+<option value="DES-KB">DES-KB</option>
+<option value="DES-WR">DES-WR</option>
+<option value="DES-L">DES-L</option>
+<option value="DES-KK">DES-KK</option>
+<option value="DES-KL">DES-KL</option>
+<option value="DES-SL">DES-SL</option>
+<option value="DES-S">DES-S</option>
+<option value="DES-NR">DES-NR</option>
+<option value="DES-KWL">DES-KWL</option>
+<option value="DES-KFOP">DES-KFOP</option>
+<!-- ✅ Generic -->
+<option value="DES-*">DES-* (Any DES series)</option>
+</select>
+</div>
+</div>
+
+<!-- PRODUCT -->
+<div id="productControls">
+<div class="controlsGrid">
+<div class="span8">
+<label>Product Filter Type</label>
+<select id="filterType">
+<option value="CURRENT_STOCK">Current Stock Products</option>
+<option value="MAX_BOOKED" selected>Maximum Booked Products</option>
+<option value="MIN_BOOKED">Minimum Booked Products</option>
+<option value="BOOKED_NOT_AVAILABLE">Booked but Not Available</option>
+<option value="PARTIALLY_AVAILABLE">Partially Available Booked</option>
+<option value="BOOKED_BY_5STAR">Products booked by 5★ Customers</option>
+</select>
+</div>
+<div class="span4">
+<label>Top N (Max/Min)</label>
+<input id="topN" type="number" value="100" min="1"/>
+</div>
+</div>
+<div class="actionRow">
+<div class="span6"><button class="btn" onclick="generateProduct()">Generate Product View</button></div>
+<div class="span6"><button class="btn secondary" onclick="saveProduct()">Save Product View to Sheet</button></div>
+</div>
+<hr style="border:0;border-top:1px solid rgba(0,0,0,.08);">
+<div class="controlsGrid">
+<div class="span6">
+<h3>Allocation</h3>
+<div class="toggleRow">
+<input id="useFiltersForAllocation" type="checkbox" checked />
+<span>Use current filters for allocation (uncheck = all-time)</span>
+</div>
+</div>
+<div class="span3"><button class="btn" onclick="runAllocation()">Run Global Allocation</button></div>
+<div class="span3"><button class="btn secondary" onclick="saveAlloc()">Save Allocations to Sheet</button></div>
+</div>
+<hr style="border:0;border-top:1px solid rgba(0,0,0,.08);">
+<div class="controlsGrid">
+<div class="span6"><h3>Shortage Priority</h3></div>
+<div class="span3"><button class="btn" onclick="generateShortage()">Generate Shortage Priority</button></div>
+<div class="span3"><button class="btn secondary" onclick="saveShortage()">Save Shortage to Sheet</button></div>
+</div>
+</div>
+
+<!-- CUSTOMER -->
+<div id="customerControls" class="hidden">
+<div class="controlsGrid">
+<div class="span4">
+<label>Rating Group Filter</label>
+<select id="ratingFilter">
+<option value="0">All</option>
+<option value="5">5★</option>
+<option value="4">4★</option>
+<option value="3">3★</option>
+<option value="2">2★</option>
+<option value="1">1★</option>
+</select>
+</div>
+<div class="span4">
+<label>Case Filter</label>
+<select id="caseFilter">
+<option value="ALL">All</option>
+<option value="LIKELY">Likely to complete a case</option>
+<option value="COMPLETED">Already completed a case</option>
+</select>
+</div>
+<div class="span4">
+<label>&nbsp;</label>
+<button class="btn" onclick="generateCustomer()">Generate Customer View</button>
+</div>
+</div>
+<div class="actionRow">
+<div class="span6"><button class="btn secondary" onclick="saveCustomer()">Save Customer View to Sheet</button></div>
+<div class="span6"><button class="btn secondary" onclick="saveCustomerDetail()">Save Last Customer Detail to Sheet</button></div>
+</div>
+<div class="smallmuted" style="margin-top:6px;">Click a customer in table to open detail.</div>
+</div>
+
+<!-- PRODUCTION -->
+<div id="productionControls" class="hidden">
+<div class="controlsGrid">
+<div class="span6"><button class="btn" onclick="generateProduction()">Generate Production View</button></div>
+<div class="span6"><button class="btn secondary" onclick="saveProduction()">Save Production View to Sheet</button></div>
+</div>
+<div class="actionRow">
+<div class="span12"><button class="btn secondary" onclick="saveProductionDetail()">Save Last Production Detail to Sheet</button></div>
+</div>
+<div class="smallmuted" style="margin-top:6px;">Click an article in Production table to open detail.</div>
+</div>
+
+<div class="log" id="log"></div>
+</div>
+</div>
+
+<div class="card fullBleed">
+<div class="kpi">
+<div>
+<div class="small" id="kpiLabel">Total Booked Orders</div>
+<div class="big" id="kpiValue">—</div>
+</div>
+<div class="pill" id="metaPill">Waiting…</div>
+</div>
+<div style="max-height:70vh;overflow:auto;">
+<table>
+<thead>
+<tr id="theadRow"></tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+<div id="shortageBlock" style="padding:14px 16px;border-top:1px solid var(--stroke);">
+<div style="display:flex;align-items:center;justify-content:space-between;">
+<div>
+<div style="font-weight:900;">Shortage Priority Suggestions</div>
+<div class="smallmuted">Booked but remaining stock = 0</div>
+</div>
+<div class="pill" id="shortPill">—</div>
+</div>
+<div style="margin-top:10px;max-height:260px;overflow:auto;border:1px solid rgba(0,0,0,.08);border-radius:14px;">
+<table>
+<thead>
+<tr>
+<th>Article</th><th>Shortage</th><th>Suggestion 1</th><th>Suggestion 2</th><th>Suggestion 3</th>
+</tr>
+</thead>
+<tbody id="shortBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+
+<div class="modalWrap" id="modalWrap" onclick="closeModal(event)">
+<div class="modal" onclick="event.stopPropagation()">
+<div class="modalHeader">
+<div>
+<div class="title" id="mTitle">Detail</div>
+<div class="sub" id="mSub">—</div>
+</div>
+<button class="closeBtn" onclick="closeModal()">Close</button>
+</div>
+<div class="modalBody">
+<table>
+<thead><tr id="mHead"></tr></thead>
+<tbody id="mBody"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<script>
+let currentView = 'product';
+let currentArticleInModal = "";
+let manualSaveTimer = null;
+
+// ✅ BOOTSTRAP DATA
+let BOOT = null; // { productAll, customerAll, productionAll, articleCustomerText }
+
+const STD_SIZES = [
+"S TO L","S TO XL","M TO L","L TO XL","M TO XL","M TO XXL","L TO XXL",
+"3XL TO 4XL","3XL TO 5XL","5XL TO 7XL","6XL TO 7XL",
+"26 To 32","32 To 36","26 To 36","26 To 30"
+];
+
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,m=>({
+'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+}[m]));
+}
+
+function setLog(msg){
+document.getElementById('log').textContent = msg;
+}
+
+function n0(v){
+return Math.max(0, Math.floor(Number(v || 0)));
+}
+
+function norm_(x){
+return String(x ?? '').trim();
+}
+
+function normLow_(x){
+return norm_(x).toLowerCase();
+}
+
+// ✅ COMMON OPTIONS
+function getCommonOptions(){
+return {
+q: (document.getElementById('q').value || '').trim(),
+series: document.getElementById('series').value || "ALL"
+};
+}
+
+function setGlobalPill(text){
+document.getElementById('globalPill').textContent = text;
+}
+
+// ✅ Wrap google.script.run as Promise
+function callGAS_(fnName, arg){
+return new Promise((resolve, reject) => {
+google.script.run
+.withSuccessHandler(resolve)
+.withFailureHandler(reject)[fnName](arg);
+});
+}
+
+/**********************************************************************
+* ✅ FAST SEARCH KEYS (precomputed once after bootstrap)
+**********************************************************************/
+function buildSearchKeys_(){
+if (!BOOT) return;
+
+// Product rows
+const pRows = (BOOT.productAll && BOOT.productAll.rows) ? BOOT.productAll.rows : [];
+pRows.forEach(r => {
+const an = normLow_(r.articleNo);
+const nm = normLow_(r.articleName);
+const idx = (BOOT.articleCustomerText && BOOT.articleCustomerText[r.articleNo]) || "";
+r.__k = (an + " " + nm + " " + idx).trim();
+});
+
+// Production rows
+const prRows = (BOOT.productionAll && BOOT.productionAll.outOfStock) ? BOOT.productionAll.outOfStock : [];
+prRows.forEach(r => {
+const an = normLow_(r.articleNo);
+const nm = normLow_(r.articleName);
+const idx = (BOOT.articleCustomerText && BOOT.articleCustomerText[r.articleNo]) || "";
+r.__k = (an + " " + nm + " " + idx).trim();
+});
+
+// Customer rows
+const cRows = (BOOT.customerAll && BOOT.customerAll.rows) ? BOOT.customerAll.rows : [];
+cRows.forEach(r => {
+const cn = normLow_(r.customerName);
+const cid = normLow_(r.customerId);
+r.__k = (cn + " " + cid).trim();
+});
+}
+
+/**********************************************************************
+* ✅ CLIENT-SIDE FILTERS (INSTANT)
+**********************************************************************/
+function matchSeriesClient_(articleNo, series){
+const s = norm_(series).toUpperCase();
+if (!s || s === "ALL") return true;
+const a = norm_(articleNo).toUpperCase();
+if (!a) return false;
+
+// ✅ UPDATED RULE:
+// "DES-*": only those articles where after "DES-" the next char is a DIGIT
+// e.g. DES-123 ✅, DES-10A ✅, DES-RNF-023 ❌
+if (s === "DES-*") return /^DES-\d/.test(a);
+
+if (a === s) return true;
+return a.startsWith(s + "-") || a.startsWith(s);
+}
+
+// ✅ Faster search: precomputed row.__k
+function matchSearchProduct_(row, q){
+const query = normLow_(q);
+if (!query) return true;
+return (row.__k || "").includes(query);
+}
+
+function matchSearchCustomer_(row, q){
+const query = normLow_(q);
+if (!query) return true;
+return (row.__k || "").includes(query);
+}
+
+function matchSearchProduction_(row, q){
+const query = normLow_(q);
+if (!query) return true;
+return (row.__k || "").includes(query);
+}
+
+function applyProductFilterClient_(rows, filterType, topN){
+const r = [...(rows || [])];
+topN = Number(topN || 100);
+
+switch (filterType) {
+case "CURRENT_STOCK":
+return r.filter(x => (x.availableSets || 0) > 0);
+
+case "MAX_BOOKED":
+return r.filter(x => (x.bookedSets || 0) > 0)
+.sort((a,b) => (b.bookedSets||0)-(a.bookedSets||0))
+.slice(0, topN);
+
+case "MIN_BOOKED":
+return r.filter(x => (x.bookedSets || 0) > 0)
+.sort((a,b) => (a.bookedSets||0)-(b.bookedSets||0))
+.slice(0, topN);
+
+case "BOOKED_NOT_AVAILABLE":
+return r.filter(x =>
+(x.bookedSets||0) > 0 && (x.availableSets||0) === 0
+);
+
+case "PARTIALLY_AVAILABLE":
+return r.filter(x =>
+(x.bookedSets||0) > 0 &&
+(x.availableSets||0) > 0 &&
+(x.availableSets||0) < (x.bookedSets||0)
+);
+
+case "BOOKED_BY_5STAR":
+return r.filter(x => (x.bookedBy5StarSets||0) > 0);
+
+default:
+return r;
+}
+}
+
+function applyAndRenderCurrentView_(){
+if (!BOOT) return;
+
+renderHeaders();
+clearTable();
+setLog("");
+const common = getCommonOptions();
+
+if (currentView === 'product'){
+const filterType = document.getElementById('filterType').value || "MAX_BOOKED";
+const topN = Number(document.getElementById('topN').value || 100);
+
+let rows = (BOOT.productAll && BOOT.productAll.rows) ? [...BOOT.productAll.rows] : [];
+rows = rows.filter(r => matchSeriesClient_(r.articleNo, common.series));
+rows = rows.filter(r => matchSearchProduct_(r, common.q));
+rows = applyProductFilterClient_(rows, filterType, topN);
+
+const m = (BOOT.productAll && BOOT.productAll.meta) ? BOOT.productAll.meta : {};
+const orderLines = rows.reduce((s,x)=>s + (Number(x.orderLines||0)), 0);
+const totalBookedSets = rows.reduce((s,x)=>s + (Number(x.bookedSets||0)), 0);
+
+document.getElementById('kpiLabel').textContent = 'Total Booked Orders';
+document.getElementById('kpiValue').textContent = `Total Orders: ${orderLines || (m.orderLines ?? 0)} | Total Booked Sets: ${totalBookedSets || 0}`;
+document.getElementById('metaPill').textContent = `Filter: ${filterType} • Instant`;
+
+renderProductTable(rows);
+
+document.getElementById('shortPill').textContent = "—";
+document.getElementById('shortBody').innerHTML = `<tr><td colspan="5" class="smallmuted" style="padding:14px 12px;">Shortage will load only when you click "Generate Shortage Priority".</td></tr>`;
+}
+
+if (currentView === 'customer'){
+const ratingFilter = Number(document.getElementById('ratingFilter').value || 0);
+const caseFilter = document.getElementById('caseFilter').value || "ALL";
+
+let rows = (BOOT.customerAll && BOOT.customerAll.rows) ? [...BOOT.customerAll.rows] : [];
+
+// ✅ Customer View: series filter removed (IGNORE series)
+rows = rows.filter(r => matchSearchCustomer_(r, common.q));
+
+rows = rows.filter(r => {
+if (ratingFilter && Number(r.stars) !== ratingFilter) return false;
+if (caseFilter === "LIKELY" && !r.likelyCompleteCase) return false;
+if (caseFilter === "COMPLETED" && !(Number(r.casesCompleted||0) >= 1)) return false;
+return true;
+});
+
+rows.sort((a,b) =>
+(Number(b.stars||0) - Number(a.stars||0)) ||
+(Number(b.bookedTotal||0) - Number(a.bookedTotal||0)) ||
+(Number(b.completionPct||0) - Number(a.completionPct||0))
+);
+
+document.getElementById('kpiLabel').textContent = 'Customers';
+document.getElementById('kpiValue').textContent = rows.length;
+document.getElementById('metaPill').textContent = `Customer View • Instant`;
+
+renderCustomerTable(rows);
+}
+
+if (currentView === 'production'){
+let rows = (BOOT.productionAll && BOOT.productionAll.outOfStock) ? [...BOOT.productionAll.outOfStock] : [];
+
+rows = rows.filter(r => matchSeriesClient_(r.articleNo, common.series));
+rows = rows.filter(r => matchSearchProduction_(r, common.q));
+
+rows.sort((a,b)=> (Number(b.pendingSets||0) - Number(a.pendingSets||0)));
+
+document.getElementById('kpiLabel').textContent = 'Out-of-Stock Articles';
+document.getElementById('kpiValue').textContent = rows.length;
+document.getElementById('metaPill').textContent = `Production View • Instant`;
+
+renderProductionTable(rows);
+}
+}
+
+/**********************************************************************
+* ✅ ONE-TIME LOAD (FIRST OPEN / REFRESH)
+**********************************************************************/
+async function preloadAllOnce_(){
+try{
+setGlobalPill("Loading all data…");
+setLog("First open: loading Product + Customer + Production data… (one-time, may take time)");
+
+try {
+await callGAS_("apiWarmupAll", {});
+} catch(e){}
+
+const boot = await callGAS_("apiBootstrapAllViews", {});
+BOOT = boot;
+
+// ✅ build fast keys once
+buildSearchKeys_();
+
+setGlobalPill("Ready ✅");
+setLog(`Loaded ✅ (${boot.ms || 0} ms). Now filters/search are instant.`);
+
+applyAndRenderCurrentView_();
+}catch(e){
+console.log(e);
+setGlobalPill("Load failed");
+setLog("Initial load error: " + (e.message || e));
+}
+}
+
+function debounce_(fn, wait){
+let t=null;
+return function(...args){
+if(t) clearTimeout(t);
+t=setTimeout(()=>fn.apply(this,args), wait);
+}
+}
+
+/**********************************************************************
+* ✅ VIEW SWITCH
+**********************************************************************/
+function switchView(view){
+currentView = view;
+
+document.getElementById('tabProduct').classList.toggle('active', view==='product');
+document.getElementById('tabCustomer').classList.toggle('active', view==='customer');
+document.getElementById('tabProduction').classList.toggle('active', view==='production');
+
+document.getElementById('productControls').classList.toggle('hidden', view!=='product');
+document.getElementById('customerControls').classList.toggle('hidden', view!=='customer');
+document.getElementById('productionControls').classList.toggle('hidden', view!=='production');
+
+document.getElementById('shortageBlock').classList.toggle('hidden', view!=='product');
+
+// ✅ Customer View: remove series filter from UI
+document.getElementById('seriesWrap').classList.toggle('hidden', view==='customer');
+
+document.getElementById('leftTitle').textContent =
+view==='product' ? 'Product View Controls' :
+view==='customer' ? 'Customer View Controls' :
+'Production View Controls';
+
+applyAndRenderCurrentView_();
+}
+
+function renderHeaders(){
+const head = document.getElementById('theadRow');
+head.innerHTML = '';
+
+const cols =
+currentView==='product'
+? ["Article No","Article Name","IMG","Stock","Booked","Allocated","Remaining","5★ Booked","Shortage"]
+: currentView==='customer'
+? ["Customer","Stars","Booked Sets","Allocated Sets","Pending","Cases Completed","Completion %","Likely Case"]
+: [
+"Article No","Article Name","IMG",
+"Booked Sets","Pending Sets","Booked Sizes",
+...STD_SIZES,
+"Final Size Distribution"
+];
+
+cols.forEach(c => {
+const th = document.createElement('th');
+th.textContent = c;
+head.appendChild(th);
+});
+}
+
+function clearTable(){
+document.getElementById('tbody').innerHTML = '';
+}
+
+function renderProductTable(rows){
+const tb = document.getElementById('tbody');
+tb.innerHTML = '';
+
+rows.forEach(r => {
+const imgCell = r.imgUrl
+? `<a class="link" href="${esc(r.imgUrl)}" target="_blank">
+<img src="${esc(r.imgUrl)}" loading="lazy" referrerpolicy="no-referrer"
+onerror="this.onerror=null; this.style.display='none';"
+style="height:62px;width:62px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.12);" />
+</a>`
+: `<span class="smallmuted">—</span>`;
+
+const tr = document.createElement('tr');
+tr.innerHTML = `<td><a class="link" href="javascript:void(0)" onclick="openArticle('${esc(r.articleNo)}')">${esc(r.articleNo)}</a></td>
+<td>${esc(r.articleName||'')}</td>
+<td>${imgCell}</td>
+<td>${r.availableSets??0}</td>
+<td>${r.bookedSets??0}</td>
+<td>${r.allocatedSets??0}</td>
+<td>${(r.remainingAfterAlloc ?? '') === '' ? '—' : (r.remainingAfterAlloc ?? 0)}</td>
+<td>${r.bookedBy5StarSets??0}</td>
+<td>${r.shortageSets??0}</td>
+`;
+tb.appendChild(tr);
+});
+}
+
+function renderCustomerTable(rows){
+const tb = document.getElementById('tbody');
+tb.innerHTML = '';
+
+rows.forEach(r => {
+const pctRaw = Number(r.completionPct ?? 0);
+const pct = Math.max(0, Math.min(100, pctRaw));
+const bar = `<div style="width:120px;border:1px solid rgba(0,0,0,.12);border-radius:999px;overflow:hidden;">
+<div style="height:10px;width:${pct}%;background:linear-gradient(90deg,#7c3aed,#5b21b6);"></div>
+</div>`;
+
+const tr = document.createElement('tr');
+tr.innerHTML = `<td><a class="link" href="javascript:void(0)" onclick="openCustomer('${esc(r.customerId)}')">${esc(r.customerName||r.customerId)}</a></td>
+<td>${"★".repeat(Number(r.stars||1))}</td>
+<td>${r.bookedTotal??0}</td>
+<td>${r.allocatedTotal??0}</td>
+<td>${r.pendingTotal??0}</td>
+<td>${r.casesCompleted ?? 0}</td>
+<td>${pctRaw}% ${bar}</td>
+<td>${r.likelyCompleteCase ? 'YES' : 'NO'}</td>
+`;
+tb.appendChild(tr);
+});
+}
+
+function renderProductionTable(rows){
+const tb = document.getElementById('tbody');
+tb.innerHTML = '';
+
+rows.forEach(r => {
+const dist = r.sizeDistribution || {};
+const sizeCells = STD_SIZES.map(sz => `<td>${n0(dist[sz])}</td>`).join("");
+
+const imgCell = r.imgUrl
+? `<a class="link" href="${esc(r.imgUrl)}" target="_blank">
+<img src="${esc(r.imgUrl)}" loading="lazy" referrerpolicy="no-referrer"
+onerror="this.onerror=null; this.style.display='none';"
+style="height:62px;width:62px;object-fit:cover;border-radius:10px;border:1px solid rgba(0,0,0,.12);" />
+</a>`
+: `<span class="smallmuted">—</span>`;
+
+const tr = document.createElement('tr');
+tr.innerHTML = `<td><a class="link" href="javascript:void(0)" onclick="openProductionArticle('${esc(r.articleNo)}')">${esc(r.articleNo)}</a></td>
+<td>${esc(r.articleName||'')}</td>
+<td>${imgCell}</td>
+<td>${r.bookedSets??0}</td>
+<td>${r.pendingSets??0}</td>
+<td>${esc(r.bookedSizeRanges||'—')}</td>
+${sizeCells}
+<td>${esc(r.sizeDistributionText||'—')}</td>
+`;
+tb.appendChild(tr);
+});
+
+if (!(rows||[]).length) {
+const tr = document.createElement('tr');
+tr.innerHTML = `<td colspan="${6 + STD_SIZES.length + 1}" class="smallmuted" style="padding:14px 12px;">No out-of-stock articles found under current filters.</td>`;
+tb.appendChild(tr);
+}
+}
+
+const autoRunCurrent_ = debounce_(() => {
+applyAndRenderCurrentView_();
+}, 180);
+
+function initAutoEvents_(){
+document.getElementById('q').addEventListener('input', autoRunCurrent_);
+document.getElementById('series').addEventListener('change', autoRunCurrent_);
+document.getElementById('filterType').addEventListener('change', autoRunCurrent_);
+document.getElementById('topN').addEventListener('change', autoRunCurrent_);
+document.getElementById('ratingFilter').addEventListener('change', autoRunCurrent_);
+document.getElementById('caseFilter').addEventListener('change', autoRunCurrent_);
+}
+
+async function generateProduct(){
+applyAndRenderCurrentView_();
+}
+
+async function generateCustomer(){
+applyAndRenderCurrentView_();
+}
+
+async function generateProduction(){
+applyAndRenderCurrentView_();
+}
+
+async function runAllocation(){
+setLog("Running allocation…");
+const options = {
+...getCommonOptions(),
+useFiltersForAllocation: document.getElementById('useFiltersForAllocation').checked
+};
+
+try{
+const res = await callGAS_("apiRunAllocation", options);
+document.getElementById('globalPill').textContent = `Allocation updated (${res.meta.totalAllocations})`;
+setLog(`Allocation done ✅ Total allocations: ${res.meta.totalAllocations}\nRefreshing base data…`);
+
+setGlobalPill("Refreshing…");
+BOOT = await callGAS_("apiBootstrapAllViews", {});
+buildSearchKeys_();
+
+setGlobalPill("Ready ✅");
+setLog("Refreshed ✅ Allocation reflected. Filters instant again.");
+
+applyAndRenderCurrentView_();
+}catch(err){
+setLog("Error: " + (err.message || err));
+}
+}
+
+function renderShortage(rows){
+const tb = document.getElementById('shortBody');
+tb.innerHTML = '';
+
+(rows||[]).forEach(r => {
+const tr = document.createElement('tr');
+tr.innerHTML = `<td><a class="link" href="javascript:void(0)" onclick="openArticle('${esc(r.articleNo)}')">${esc(r.articleNo)}</a></td>
+<td>${r.shortageSets??0}</td>
+<td>${esc(r.s1||'')}</td>
+<td>${esc(r.s2||'')}</td>
+<td>${esc(r.s3||'')}</td>
+`;
+tb.appendChild(tr);
+});
+
+if (!(rows||[]).length) {
+const tr = document.createElement('tr');
+tr.innerHTML = `<td colspan="5" class="smallmuted" style="padding:14px 12px;">No shortage items under current filters.</td>`;
+tb.appendChild(tr);
+}
+}
+
+async function generateShortage(){
+setLog("Generating shortage priority…");
+const options = getCommonOptions();
+
+try{
+const res = await callGAS_("apiGetShortagePriority", options);
+document.getElementById('shortPill').textContent = `Articles: ${res.meta.shortageArticles||0}`;
+renderShortage(res.rows||[]);
+setLog("Shortage done ✅");
+}catch(err){
+setLog("Error: " + (err.message || err));
+}
+}
+
+function openArticle(articleNo){
+currentArticleInModal = articleNo;
+
+document.getElementById('modalWrap').style.display = 'flex';
+document.getElementById('mTitle').textContent = `Article: ${articleNo}`;
+document.getElementById('mSub').textContent = `Loading…`;
+
+document.getElementById('mHead').innerHTML = `<th>Customer</th>
+<th>Stars</th>
+<th>Total Booked</th>
+<th>Total Allocated</th>
+<th>Total Cases Completed</th>
+<th>Booked</th>
+<th>Allocated</th>
+<th>Pending</th>
+<th>Manual Allocation</th>
+<th>Agent</th>
+<th>PDFs</th>
+`;
+document.getElementById('mBody').innerHTML = '';
+
+refreshArticleModal(articleNo);
+}
+
+function refreshArticleModal(articleNo){
+const options = getCommonOptions();
+
+google.script.run.withSuccessHandler(res => {
+const m = res.meta || {};
+document.getElementById('mTitle').textContent = `Article: ${m.articleNo} • ${m.articleName||''}`;
+document.getElementById('mSub').textContent = `Stock: ${m.availableSets??0} • Generated: ${m.generatedAt||''}`;
+
+const body = document.getElementById('mBody');
+body.innerHTML = '';
+
+(res.rows||[]).forEach(r => {
+const pdfLinks = (r.pdfs||[]).map(u => `<a class="link" href="${esc(u)}" target="_blank">PDF</a>`).join(" ");
+const manualVal = Math.max(0, Math.floor(Number(r.manualAllocatedSets ?? 0)));
+
+const tr = document.createElement('tr');
+tr.innerHTML = `<td>${esc(r.customerName||r.customerId)}</td>
+<td>${"★".repeat(Number(r.stars||1))}</td>
+<td>${r.totalBookedSets ?? 0}</td>
+<td>${r.totalAllocatedSets ?? 0}</td>
+<td>${r.casesCompleted ?? 0}</td>
+<td>${r.bookedSets??0}</td>
+<td>${r.allocatedSets??0}</td>
+<td>${r.pendingSets??0}</td>
+<td>
+<input class="miniInput" type="number" min="0" value="${manualVal}" data-prev="${manualVal}"
+onchange="saveManualAllocation('${esc(r.customerId)}', this)" />
+</td>
+<td>${esc(r.agent||'')}</td>
+<td>${pdfLinks || '<span class="smallmuted">—</span>'}</td>
+`;
+body.appendChild(tr);
+});
+
+if (!(res.rows||[]).length) {
+const tr = document.createElement('tr');
+tr.innerHTML = `<td colspan="11" class="smallmuted" style="padding:14px 12px;">No records found under current filters.</td>`;
+body.appendChild(tr);
+}
+}).withFailureHandler(err => {
+document.getElementById('mSub').textContent = `Error: ${err.message}`;
+}).apiGetArticleDrilldown(articleNo, options);
+}
+
+function saveManualAllocation(customerId, inputEl){
+const val = Math.max(0, Math.floor(Number(inputEl.value || 0)));
+const prev = inputEl.getAttribute("data-prev") || "0";
+
+inputEl.value = String(val);
+if (String(val) === String(prev)) return;
+
+inputEl.disabled = true;
+const oldPh = inputEl.placeholder;
+inputEl.placeholder = "Saving...";
+
+if (manualSaveTimer) clearTimeout(manualSaveTimer);
+
+manualSaveTimer = setTimeout(() => {
+google.script.run.withSuccessHandler(async () => {
+inputEl.setAttribute("data-prev", String(val));
+inputEl.disabled = false;
+inputEl.placeholder = oldPh;
+
+if (currentArticleInModal) refreshArticleModal(currentArticleInModal);
+
+setGlobalPill("Refreshing…");
+BOOT = await callGAS_("apiBootstrapAllViews", {});
+buildSearchKeys_();
+
+setGlobalPill("Ready ✅");
+applyAndRenderCurrentView_();
+}).withFailureHandler(err => {
+inputEl.disabled = false;
+inputEl.placeholder = oldPh;
+alert("Manual allocation save failed: " + err.message);
+}).apiSetManualAllocation(currentArticleInModal, customerId, val);
+}, 250);
+}
+
+function openCustomer(customerId){
+const options = getCommonOptions();
+
+document.getElementById('modalWrap').style.display = 'flex';
+document.getElementById('mTitle').textContent = `Customer: ${customerId}`;
+document.getElementById('mSub').textContent = `Loading…`;
+
+/* ✅ UPDATED: Customer detail now shows size-wise like Production */
+document.getElementById('mHead').innerHTML =
+  `<th>Article</th><th>Booked</th><th>Allocated</th><th>Pending</th><th>Booked Sizes</th>`
+  + STD_SIZES.map(sz => `<th>${sz}</th>`).join("")
+  + `<th>Final Size Distribution</th>`;
+
+document.getElementById('mBody').innerHTML = '';
+
+google.script.run.withSuccessHandler(res => {
+document.getElementById('mTitle').textContent = `Customer: ${esc(res.meta.customerName)} (${
+"★".repeat(Number(res.meta.stars||1))
+})`;
+document.getElementById('mSub').textContent = `Booked: ${res.meta.totalBooked||0} • Allocated: ${res.meta.totalAllocated||0}`;
+
+const body = document.getElementById('mBody');
+body.innerHTML = '';
+
+(res.items||[]).forEach(it => {
+const dist = it.sizeDistribution || {};
+const sizeCells = STD_SIZES.map(sz => `<td>${n0(dist[sz])}</td>`).join("");
+
+const tr = document.createElement('tr');
+tr.innerHTML = `<td>${esc(it.articleNo)} • ${esc(it.articleName||'')}</td>
+<td>${it.bookedSets??0}</td>
+<td>${it.allocatedSets??0}</td>
+<td>${it.pendingSets??0}</td>
+<td>${esc(it.bookedSizeRanges||'—')}</td>
+${sizeCells}
+<td>${esc(it.sizeDistributionText||'—')}</td>
+`;
+body.appendChild(tr);
+});
+
+if (!(res.items||[]).length){
+const tr = document.createElement('tr');
+tr.innerHTML = `<td colspan="${5 + STD_SIZES.length + 1}" class="smallmuted" style="padding:14px 12px;">No items found under current filters.</td>`;
+body.appendChild(tr);
+}
+}).withFailureHandler(err => {
+document.getElementById('mSub').textContent = `Error: ${err.message}`;
+}).apiGetCustomerDetail(customerId, options);
+}
+
+function openProductionArticle(articleNo){
+const options = getCommonOptions();
+
+document.getElementById('modalWrap').style.display = 'flex';
+document.getElementById('mTitle').textContent = `Article: ${articleNo}`;
+document.getElementById('mSub').textContent = `Loading…`;
+
+document.getElementById('mHead').innerHTML = `<th>Customer</th><th>Stars</th><th>Booked</th><th>Allocated</th><th>Pending</th><th>Booked Sizes</th>`
++ STD_SIZES.map(sz => `<th>${sz}</th>`).join("")
++ `<th>Final Size Distribution</th><th>Agent</th><th>PDFs</th>`;
+document.getElementById('mBody').innerHTML = '';
+
+google.script.run.withSuccessHandler(res => {
+document.getElementById('mTitle').textContent = `Article: ${esc(res.meta.articleNo)} • ${esc(res.meta.articleName||'')}`;
+document.getElementById('mSub').textContent = `Generated: ${res.meta.generatedAt||''}`;
+
+const body = document.getElementById('mBody');
+body.innerHTML = '';
+
+(res.rows||[]).forEach(r => {
+const dist = r.sizeDistribution || {};
+const sizeCells = STD_SIZES.map(sz => `<td>${n0(dist[sz])}</td>`).join("");
+
+const pdfLinks = (r.pdfs||[]).map(u => `<a class="link" href="${esc(u)}" target="_blank">PDF</a>`).join(" ");
+
+const tr = document.createElement('tr');
+if (r.isTotalRow) tr.classList.add('totalRow');
+
+tr.innerHTML = `<td>${esc(r.customerName||r.customerId)}</td>
+<td>${"★".repeat(Number(r.stars||1))}</td>
+<td>${r.bookedSets??0}</td>
+<td>${r.allocatedSets??0}</td>
+<td>${r.pendingSets??0}</td>
+<td>${esc(r.bookedSizeRanges||'—')}</td>
+${sizeCells}
+<td>${esc(r.sizeDistributionText||'—')}</td>
+<td>${esc(r.agent||'')}</td>
+<td>${pdfLinks || '<span class="smallmuted">—</span>'}</td>
+`;
+body.appendChild(tr);
+});
+
+if (!(res.rows||[]).length) {
+const tr = document.createElement('tr');
+tr.innerHTML = `<td colspan="${6 + STD_SIZES.length + 3}" class="smallmuted" style="padding:14px 12px;">No pending customers found.</td>`;
+body.appendChild(tr);
+}
+}).withFailureHandler(err => {
+document.getElementById('mSub').textContent = `Error: ${err.message}`;
+}).apiGetProductionDetail(articleNo, options);
+}
+
+function closeModal(){
+document.getElementById('modalWrap').style.display = 'none';
+}
+
+// ✅ INIT
+renderHeaders();
+initAutoEvents_();
+preloadAllOnce_();
+
+<!-- ✅ PRINT HELPERS (ADD ONLY, NO CHANGES) -->
+(function(){
+
+  function _cloneTableWithAllRows_(tableEl){
+    if (!tableEl) return null;
+    const clone = tableEl.cloneNode(true);
+
+    // remove sticky header behavior in print clone
+    const ths = clone.querySelectorAll('thead th');
+    ths.forEach(th => {
+      th.style.position = 'static';
+      th.style.top = 'auto';
+      th.style.background = '#fff';
+      th.style.zIndex = 'auto';
+    });
+
+    // keep images visible
+    const imgs = clone.querySelectorAll('img');
+    imgs.forEach(img=>{
+      img.style.maxHeight = '80px';
+      img.style.maxWidth = '80px';
+    });
+
+    return clone;
+  }
+
+  function _getPrintTarget_(){
+    const modalWrap = document.getElementById('modalWrap');
+    const isModalOpen = modalWrap && getComputedStyle(modalWrap).display !== 'none';
+
+    // if modal is open -> print modal table
+    if (isModalOpen){
+      const modalTable = modalWrap.querySelector('.modalBody table');
+      return { mode:'modal', table: modalTable };
+    }
+
+    // else print main table (the one with the scrollbar container)
+    const mainTable = document.querySelector('.card.fullBleed table');
+    return { mode:'main', table: mainTable };
+  }
+
+  function _printStyles_(){
+    return `
+      <style>
+        *{ box-sizing:border-box; font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial; }
+        body{ margin:0; padding:18px; color:#111; }
+        h1{ margin:0 0 6px; font-size:18px; }
+        .meta{ margin:0 0 14px; font-size:12px; color:#666; }
+        table{ width:100%; border-collapse:collapse; }
+        thead th{ text-align:left; font-size:12px; color:#555; border-bottom:1px solid #ddd; padding:8px; }
+        tbody td{ font-size:12px; border-bottom:1px solid #eee; padding:8px; vertical-align:top; }
+        img{ border-radius:8px; border:1px solid rgba(0,0,0,.12); }
+        a{ color:#5b21b6; text-decoration:none; }
+        @page{ margin:12mm; }
+        @media print {
+          body{ -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+        }
+      </style>
+    `;
+  }
+
+  function _safeText_(id){
+    const el = document.getElementById(id);
+    return el ? (el.textContent || '').trim() : '';
+  }
+
+  // ✅ GLOBAL: called by the button
+  window.printCurrentScreen = function(){
+    try{
+      const target = _getPrintTarget_();
+      const clone = _cloneTableWithAllRows_(target.table);
+
+      const title =
+        (target.mode === 'modal')
+          ? (_safeText_('mTitle') || 'Detail')
+          : (
+              (document.getElementById('tabProduct')?.classList.contains('active') ? 'Product View' :
+              document.getElementById('tabCustomer')?.classList.contains('active') ? 'Customer View' :
+              'Production View')
+            );
+
+      const metaLine =
+        (target.mode === 'modal')
+          ? (_safeText_('mSub') || '')
+          : (_safeText_('kpiValue') || '');
+
+      const w = window.open('', '_blank');
+      if (!w) {
+        alert('Popup blocked. Please allow popups to print.');
+        return;
+      }
+
+      w.document.open();
+      w.document.write(`
+        <html>
+          <head>
+            <title>${title}</title>
+            ${_printStyles_()}
+          </head>
+          <body>
+            <h1>${title}</h1>
+            <div class="meta">${metaLine}</div>
+          </body>
+        </html>
+      `);
+
+      if (clone){
+        w.document.body.appendChild(clone);
+      } else {
+        const p = w.document.createElement('div');
+        p.textContent = 'No data found to print.';
+        w.document.body.appendChild(p);
+      }
+
+      w.document.close();
+
+      // give images a tiny moment to load in print window
+      setTimeout(() => {
+        w.focus();
+        w.print();
+        // optional: w.close();
+      }, 350);
+
+    } catch(e){
+      console.log(e);
+      alert('Print failed: ' + (e.message || e));
+    }
+  };
+
+})();
+</script>
+</body>
+</html>
